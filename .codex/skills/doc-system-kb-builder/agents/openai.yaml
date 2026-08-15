@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doc System KB Builder"
+  short_description: "Build deterministic source-first documentation KBs"
+  default_prompt: "Use $doc-system-kb-builder to turn approved source material into a JSON-first KB with deterministic Markdown projections."

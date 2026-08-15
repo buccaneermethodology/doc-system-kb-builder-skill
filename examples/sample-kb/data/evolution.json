@@ -1,0 +1,25 @@
+{
+  "doc_id": "architecture-evolution",
+  "doc_type": "evolution",
+  "title": "Architecture Evolution",
+  "version": "1.0.0",
+  "status": "current",
+  "output_path": "docs/evolution.md",
+  "metadata": {
+    "owner": "architecture-team",
+    "updated_at": "2026-01-15",
+    "source_scope": ["ADR-001", "legacy architecture notes"],
+    "depends_on_docs": ["architecture-overview"]
+  },
+  "sections": [
+    {
+      "kind": "table",
+      "heading": "Known changes and gaps",
+      "columns": ["Item", "Disposition", "Reason"],
+      "rows": [
+        ["Direct writes", "Replaced", "ADR-001 introduced validation before persistence"],
+        ["Batch import", "Implementation gap", "Approved design exists; implementation evidence is not included"]
+      ]
+    }
+  ]
+}

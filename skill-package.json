@@ -1,0 +1,17 @@
+{
+  "package_name": "doc-system-kb-builder-skill",
+  "skill_name": "doc-system-kb-builder",
+  "version": "1.0.0",
+  "license": "MIT",
+  "source_provenance": {
+    "kind": "generalized-project-practice",
+    "statement": "Generalized from bounded doc-as-data delivery practice without private project artifacts."
+  },
+  "evidence_ceiling": "The package is runnable and deterministically checkable for its bundled fixtures; it does not prove that KB content is approved, semantically correct, production-ready, or universally applicable.",
+  "entrypoints": {
+    "skill": ".codex/skills/doc-system-kb-builder/SKILL.md",
+    "render": "scripts/render_kb.py",
+    "migration": "scripts/migrate_markdown.py",
+    "tests": "tests/run_tests.py"
+  }
+}

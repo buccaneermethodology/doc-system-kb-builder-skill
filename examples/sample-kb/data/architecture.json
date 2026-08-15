@@ -1,0 +1,27 @@
+{
+  "doc_id": "architecture-overview",
+  "doc_type": "canonical",
+  "title": "Architecture Overview",
+  "version": "1.0.0",
+  "status": "approved",
+  "output_path": "docs/architecture.md",
+  "metadata": {
+    "owner": "architecture-team",
+    "updated_at": "2026-01-15",
+    "source_scope": ["approved architecture decision ADR-001"],
+    "depends_on_docs": []
+  },
+  "sections": [
+    {
+      "kind": "narrative",
+      "heading": "System boundary",
+      "body": "The sample service accepts requests, applies deterministic validation, and writes accepted records to its store."
+    },
+    {
+      "kind": "definition",
+      "heading": "Projection",
+      "term": "projection",
+      "definition": "A generated reader surface derived from durable structured truth."
+    }
+  ]
+}

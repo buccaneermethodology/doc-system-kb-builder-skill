@@ -1,0 +1,8 @@
+{
+  "kb_id": "sample-product-kb",
+  "title": "Sample Product Knowledge Base",
+  "version": "1.0.0",
+  "source_glob": "data/*.json",
+  "docs_dir": "docs",
+  "index_path": "docs/README.md"
+}
