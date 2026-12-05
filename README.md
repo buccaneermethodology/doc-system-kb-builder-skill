@@ -25,6 +25,10 @@ python3 tests/run_tests.py
 
 `render_kb.py` validates source metadata and blocks duplicate document IDs or execution-state contamination before writing. `--check` never repairs drift; it reports `KB-RENDER-DRIFT` and exits nonzero.
 
+## 增量知识检查
+
+任务改了实际行为、适用版本、权限或来源时，使用技能附带的 `scripts/check_kb_delta.py`。它只读核对 Git 差异、知识处置、独立复核与项目校验结果，可供 SGE 或普通项目调用。参见[增量流程、JSON 合同和调用示例](.codex/skills/doc-system-kb-builder/references/KB-DELTA.md)。
+
 ## Repository layout
 
 ```text

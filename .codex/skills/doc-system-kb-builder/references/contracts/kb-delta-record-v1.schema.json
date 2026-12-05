@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KB delta record v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "task_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+      "description": "完整 Git 提交对象 ID"
+    },
+    "candidate": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64}|worktree:[0-9a-f]{64})$"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intake_sha256": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 原始字节摘要"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/change"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/target"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_key",
+    "baseline",
+    "candidate",
+    "author",
+    "intake_sha256",
+    "changes",
+    "targets"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "claim_pair": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "properties": {
+        "expected": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "expected",
+        "evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "change": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "updated",
+            "reviewed_current",
+            "execution_only",
+            "no_semantic_change",
+            "authorized_deferral",
+            "pending_authority",
+            "pending_evidence"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_design": {
+          "$ref": "#/$defs/claim_pair"
+        },
+        "observed_behavior": {
+          "$ref": "#/$defs/claim_pair"
+        },
+        "kb_claim": {
+          "$ref": "#/$defs/claim_pair"
+        },
+        "authority_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "positive": {
+          "$ref": "#/$defs/example"
+        },
+        "negative": {
+          "$ref": "#/$defs/example"
+        },
+        "target_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "outcome",
+        "rationale",
+        "applicability",
+        "target_design",
+        "observed_behavior",
+        "kb_claim",
+        "authority_id",
+        "positive",
+        "negative",
+        "target_ids"
+      ],
+      "additionalProperties": false,
+      "description": "正例与反例应引用可区分的文件和行。检验器另行核对该约束。"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "updated",
+            "kept_current",
+            "retained_history",
+            "removed",
+            "deferred",
+            "pending"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "rationale"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

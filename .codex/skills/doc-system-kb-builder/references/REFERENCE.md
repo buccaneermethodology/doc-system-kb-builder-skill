@@ -32,6 +32,8 @@ Do not collapse JSON truth into generated Markdown, schema validity into content
 9. Review: obtain the domain or governance approval that the renderer cannot supply.
 10. Closeout: record what became stable truth, what stayed execution state, known gaps, evidence, and the claim ceiling.
 
+For incremental upkeep after a task, use the [KB delta workflow and versioned check](KB-DELTA.md).
+
 ## 4. Repository and file contracts
 
 The repository has exactly one installable Skill source at `.codex/skills/doc-system-kb-builder/`. README installation, package metadata, CI, tests, and Skill validation all resolve that same path; there is no second `skill/` copy that can drift.

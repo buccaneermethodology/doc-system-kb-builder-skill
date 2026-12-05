@@ -12,6 +12,8 @@
     "skill": ".codex/skills/doc-system-kb-builder/SKILL.md",
     "render": "scripts/render_kb.py",
     "migration": "scripts/migrate_markdown.py",
-    "tests": "tests/run_tests.py"
+    "tests": "tests/run_tests.py",
+    "kb_delta_check": ".codex/skills/doc-system-kb-builder/scripts/check_kb_delta.py",
+    "kb_delta_schema": ".codex/skills/doc-system-kb-builder/references/contracts/kb-delta-record-v1.schema.json"
   }
 }

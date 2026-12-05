@@ -10,6 +10,14 @@ import sys
 import tempfile
 from pathlib import Path
 
+from kb_delta_cases import (
+    test_delta_evidence_and_authority,
+    test_delta_omissions_and_false_no_update,
+    test_delta_positive_and_no_update,
+    test_delta_snapshot_and_adapter,
+    test_delta_uses_section_and_case_anchors,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 RENDER = ROOT / "scripts" / "render_kb.py"
@@ -118,6 +126,11 @@ def main() -> int:
         test_execution_state_contamination,
         test_migration_provenance,
         test_public_package_contract,
+        test_delta_positive_and_no_update,
+        test_delta_omissions_and_false_no_update,
+        test_delta_evidence_and_authority,
+        test_delta_snapshot_and_adapter,
+        test_delta_uses_section_and_case_anchors,
     ]
     with tempfile.TemporaryDirectory(prefix="doc-system-kb-builder-tests-") as temp:
         parent = Path(temp)
