@@ -10,6 +10,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+# The integration suite writes its fixtures only inside temporary directories.
+sys.dont_write_bytecode = True
+
 from kb_delta_cases import (
     test_delta_evidence_and_authority,
     test_delta_omissions_and_false_no_update,
