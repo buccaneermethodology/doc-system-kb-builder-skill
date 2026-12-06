@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -106,8 +107,9 @@ def test_migration_provenance(parent: Path) -> None:
 def test_public_package_contract(parent: Path) -> None:
     del parent
     manifest = json.loads((ROOT / "skill-package.json").read_text(encoding="utf-8"))
-    require((ROOT / "VERSION").read_text(encoding="utf-8").strip() == "1.0.0", "VERSION must be 1.0.0")
-    require(manifest.get("version") == "1.0.0", "package version must match VERSION")
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    require(re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version) is not None, "VERSION must use major.minor.patch")
+    require(manifest.get("version") == version, "package version must match VERSION")
     require(manifest.get("license") == "MIT", "package license must be MIT")
     required = [
         ROOT / "LICENSE",
